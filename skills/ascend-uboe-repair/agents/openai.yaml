@@ -1,0 +1,4 @@
+interface:
+  display_name: "昇腾 UBoE 链路修复与验收"
+  short_description: "分层定位双机 UBoE 端点缺失、TLS 不匹配与 KV 传输故障"
+  default_prompt: "请用 $ascend-uboe-repair 排查 P 端 <主机别名或管理 IP> 与 D 端 <主机别名或管理 IP> 的 UBoE。先只读检查，再按本次机时和授权做修复、双向打流及业务验收。"

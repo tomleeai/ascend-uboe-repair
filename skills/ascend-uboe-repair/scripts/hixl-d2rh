@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+skill_dir=$(cd "$(dirname "$0")/.." && pwd -P)
+archive="$skill_dir/assets/hixl-d2rh-arm64-cann9.2.1.tar.gz"
+# Isolate each role invocation so a read-only skill installation works too.
+work=$(mktemp -d "${TMPDIR:-/tmp}/hixl-d2rh.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+if [[ ! -f "$archive" ]]; then
+  cat "$archive".part00{1,2,3,4,5} > "$work/kit.tar.gz"
+  archive="$work/kit.tar.gz"
+fi
+expected=3b255179dbd63b632a943201713b08cb37d9c7c83f6e77263b75e975dcb4f9e3
+actual=$(sha256sum < "$archive")
+[[ ${actual%% *} == "$expected" ]] || { echo "Offline benchmark payload checksum mismatch" >&2; exit 1; }
+tar xzf "$archive" -C "$work"
+"$work/hixl-d2rh/run" "$@"

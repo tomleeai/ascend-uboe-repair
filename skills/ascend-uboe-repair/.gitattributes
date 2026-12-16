@@ -1,0 +1,7 @@
+.gitattributes text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+scripts/hixl-d2rh text eol=lf
+assets/*.part* binary
